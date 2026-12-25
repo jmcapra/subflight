@@ -105,3 +105,9 @@ test('one-shots play independently with the transport stopped', () => {
     assert.ok(run(e, 0.18) > 0.04)
   }
 })
+test('a stutter started on the first downbeat captures audio before freezing', () => {
+  const e = setup()
+  e.command({ effect: 'stutter', on: true })
+  assert.ok(run(e, 0.1) > 0.12)
+  assert.ok(run(e, 0.4) > 0.12)
+})

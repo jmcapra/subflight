@@ -1,4 +1,4 @@
-import { clamp, divisions, noteName, scales, tau, type Meter, type Settings } from './music.ts'
+import { clamp, divisions, pitchLabel, freeRate, scales, tau, type Meter, type Settings } from './music.ts'
 import { el } from './ui.ts'
 
 type Pen = CanvasRenderingContext2D
@@ -157,11 +157,7 @@ export class Scope extends Surface {
     c.font = `500 ${small ? (w < 147 ? 8 : 9) : 11}px "IBM Plex Mono", monospace`
     for (let i = 0; i < count; i++) {
       c.fillStyle = i === active && !free ? color : '#929eac'
-      const label = l
-        ? noteName(scale.root + scale.notes[i], false)
-        : s.sync
-          ? divisions[i]
-          : (0.35 * 70 ** ((i + 0.5) / 6)).toFixed(1)
+      const label = l ? pitchLabel(s, i) : s.sync ? divisions[i] : freeRate((i + 0.5) / count).toFixed(1)
       c.fillText(label, (i + 0.5) * band, h + (small ? 13 : 16), band - (small ? 3 : 1))
     }
     const px = vx * w,
@@ -312,7 +308,7 @@ export class Core extends Surface {
       c.fillStyle = x < 0 ? cyan : pink
       c.fillRect(x, y, i % 4 ? 0.85 : 1.65, i % 4 ? 0.85 : 1.65)
     }
-    const twist = time * (0.56 + s.rate * 0.37) + s.pitch * 3 + pulse * 0.43
+    const twist = time * 0.67 + s.rate * 2 + s.pitch * 3 + pulse * 0.43
     c.strokeStyle = color
     const layers = dim ? 21 : r < 92 ? 29 : 46
     const points = r < 90 ? 128 : 224

@@ -1630,6 +1630,13 @@ input[type='range']::-webkit-slider-thumb {
   .readings b {
     font-size: 11px;
   }
+  .pads button {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .pads svg {
+    width: 20px;
+  }
   .master {
     gap: 4px;
   }
@@ -1713,5 +1720,206 @@ input[type='range']::-webkit-slider-thumb {
   }
   .scope-title h2 {
     font-size: 12px;
+  }
+}
+/* A portal phone window also has a title bar and taskbar. Keep both pad rows
+   reachable without scrolling the thumb controls out of view. */
+@media (max-width: 760px) and (max-height: 759px) {
+  #app {
+    margin: 5px auto;
+  }
+  header {
+    margin-bottom: 4px;
+  }
+  .core {
+    height: clamp(80px, calc(100svh - 590px), 126px);
+  }
+  .plot {
+    height: clamp(105px, 17.8svh, 132px);
+  }
+  .legend {
+    display: none;
+  }
+  .pads {
+    row-gap: 10px;
+    padding-block: 10px 15px;
+  }
+  .pads button {
+    height: 39px;
+  }
+  .bank {
+    padding-block: 8px 6px;
+  }
+  .selector {
+    gap: 3px;
+  }
+  .transport {
+    padding-block: 8px;
+    row-gap: 7px;
+  }
+  .toggles button {
+    height: 22px;
+  }
+}
+@media (max-width: 760px) and (max-height: 659px) {
+  .selector label {
+    position: absolute;
+    clip-path: inset(100%);
+  }
+  .core {
+    height: 80px;
+  }
+  .selector select {
+    height: 31px;
+  }
+  .pads button {
+    height: 36px;
+  }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 520px) {
+  #app {
+    width: 100%;
+    margin: 3px auto;
+    padding: 0 5px;
+    --inset: 10px;
+  }
+  header {
+    margin-bottom: 3px;
+    height: 27px;
+  }
+  .branding img {
+    width: 26px;
+  }
+  h1 {
+    font-size: 15px;
+  }
+  nav button,
+  #full,
+  #dim {
+    height: 26px;
+    font-size: 11px;
+    padding: 0 8px;
+  }
+  .branding span,
+  nav i,
+  .caps,
+  .levels,
+  .scope-title h2 svg,
+  .core h2,
+  .screw,
+  .state,
+  .selector label,
+  .selectcase svg:first-child,
+  .selectcase svg,
+  .legend,
+  .pads kbd,
+  footer,
+  #arm kbd {
+    display: none;
+  }
+  .transport {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 7px;
+  }
+  #arm {
+    min-height: 30px;
+    font-size: 11px;
+    min-width: 95px;
+    border-radius: 4px;
+  }
+  #arm svg {
+    width: 13px;
+  }
+  .tempo .dial {
+    display: none;
+  }
+  .dial {
+    width: 33px;
+  }
+  .bpm strong {
+    font-size: 17px;
+  }
+  .bpm span {
+    font-size: 8px;
+  }
+  .phase-text {
+    margin-bottom: 4px;
+    font-size: 9px;
+  }
+  #steps i {
+    height: 10px;
+  }
+  .display {
+    grid-template-columns: 1fr 0.97fr 1fr;
+    padding: 8px var(--inset);
+    gap: 7px;
+  }
+  .core {
+    grid-column: auto;
+    grid-row: auto;
+    height: auto;
+    padding: 0;
+  }
+  .scope {
+    gap: 5px;
+  }
+  .scope-title h2 {
+    font-size: 11px;
+  }
+  .plot {
+    height: clamp(75px, calc(100svh - 261px), 238px);
+  }
+  .readings {
+    font-size: 8px;
+  }
+  .readings b {
+    font-size: 12px;
+  }
+  .bank {
+    grid-template-columns: repeat(4, 1fr) auto;
+    padding-block: 6px;
+    gap: 7px;
+  }
+  .selector {
+    align-self: center;
+  }
+  .selector select {
+    height: 33px;
+    font-size: 11px;
+    padding: 0 5px;
+  }
+  .toggles {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    border: 0;
+    padding: 0;
+  }
+  .toggles button {
+    height: 21px;
+    font-size: 10px;
+  }
+  .toggles i {
+    zoom: 0.82;
+  }
+  .pads {
+    grid-template-columns: repeat(6, 1fr);
+    padding-block: 7px 11px;
+    gap: 7px;
+  }
+  .pads button,
+  .pads button:nth-of-type(4) {
+    grid-column: auto;
+    min-height: 0;
+    height: 39px;
+    font-size: 11px;
+    gap: 5px;
+    flex-direction: row;
+  }
+  .pads svg {
+    height: 14px;
+    width: 19px;
   }
 }

@@ -3,7 +3,7 @@ import { Play, Square, Minimize, Maximize } from 'lucide'
 import { AudioRack } from './audio.ts'
 import { Controller, held, type Role } from './controller.ts'
 import { installDrawer } from './drawer.ts'
-import { clamp, defaults, fx, kits, silent, voice, type Effect, type Settings } from './music.ts'
+import { clamp, defaults, fx, kits, silent, voice, type Effect } from './music.ts'
 import { Core, Scope } from './scopes.ts'
 import { el, icon, render, selectors, type SelectName } from './ui.ts'
 
@@ -346,7 +346,7 @@ input.onAction = (role: Role, n, kind) => {
     s[role] = n
   else if (role === 'bend') s.bend = (n - 0.5) * 2
   else if (role === 'tempo') s.bpm = 80 + Math.round(n * 120)
-  else if (role === 'sync' || role === 'lock') s[role] = kind === 'switch' ? on : !s[role]
+  else if (role === 'sync' || role === 'lock') s[role] = kind === 'toggle' ? !s[role] : on
   else if (role === 'arm' || fx.includes(role as Effect)) {
     if (!audio.ready) {
       notice('Tap Arm beat once to enable controller audio.')
@@ -360,6 +360,7 @@ input.onAction = (role: Role, n, kind) => {
     }
     return
   } else {
+    if (!on && kind !== 'switch') return
     const id = role === 'prevPatch' ? 'patch' : role === 'prevGroove' ? 'groove' : (role as SelectName)
     const nChoices = selectors[id].names.length,
       current = id === 'kit' ? kit : s[id]
@@ -392,7 +393,7 @@ function frame(ms: number) {
     step.classList.toggle('past', s.armed && i < phase)
   })
   el('bar').textContent = '0' + (meter.bar + 1)
-  leds.forEach((led, i) => led.classList.toggle('hit', t - hits[i] < 0.102))
+  leds.forEach((led, i) => led.classList.toggle('hit', !!hits[i] && t - hits[i] < 0.102))
   const db = 20 * Math.log10(Math.max(0.00001, peak))
   const limited = !!clip && t - clip < 0.5
   const level = el('peak')

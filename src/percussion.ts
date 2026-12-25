@@ -3,7 +3,7 @@ import { clamp, tau } from './music.ts'
 // Velocities on a 16th-note grid. The final bar pushes into the next downbeat.
 export function pattern(groove: number, step: number, bar: number, tension: number) {
   const roll = tension > 0 || groove === 3
-  const intensity = Math.max(tension, (bar * 16 + step) / 64)
+  const intensity = tension || (bar * 16 + step) / 64
   let kick = 0,
     snare = 0,
     hat = 0,

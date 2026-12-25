@@ -83,7 +83,7 @@ class Bass {
     this.mouth.tick(raw)
     this.edge.tick(raw)
     const form = 0.32 * this.mouth.band + 0.22 * this.edge.band
-    const body = this.filter.low * (1 - 0.64 * this.vowel) + form * this.vowel
+    const body = this.filter.low * (1 - 0.78 * this.vowel) + form * this.vowel * 1.4
     this.sub = this.gain * (0.62 * sine(this.phase) + 0.08 * sine(2 * this.phase)) * (0.68 + 0.32 * wob)
     this.mid = 0.45 * this.gain * this.depth * Math.tanh(body * this.drive)
     return this.sub + this.mid
@@ -132,6 +132,7 @@ export class Synth {
   rising = false
   rise = 0
   stutter = false
+  captured = 0
   gate = 0
   length = 0
   offset = 0
@@ -160,6 +161,7 @@ export class Synth {
     this.echo = new Loop(sr)
   }
   start() {
+    this.captured = 0
     this.step = -1
     this.pos = 1
     this.pulse = 0
@@ -274,7 +276,9 @@ export class Synth {
         0.53 * shot + (snare * 0.17 + hats * 0.18 + lift * 0.6 + this.bass.mid * 0.085) * this.amp + l * 0.28,
       )
       let x = this.amp * (kick * 0.98 + snare * 0.77 + hats * 0.41 + bass + lift) + shot
-      this.gate += ((Number(this.stutter) - this.gate) * 620) / sr
+      // Starting from silence needs a complete slice before the first repeat.
+      const repeatNow = this.stutter && this.captured >= this.length + 100
+      this.gate += ((Number(repeatNow) - this.gate) * 620) / sr
       if (this.gate > 0.0001) {
         // Freeze the write head while repeating. Crossfade the loop seam to avoid clicks.
         const blend = clamp(this.offset / 100)
@@ -283,7 +287,10 @@ export class Synth {
           this.repeat.at(100 - this.offset) * (1 - blend)
         x += (cut - x) * this.gate
         this.offset = (this.offset + 1) % this.length
-      } else this.repeat.put(x)
+      } else {
+        this.repeat.put(x)
+        this.captured++
+      }
       if (this.dive) {
         this.depth = Math.min(1, this.depth + 1 / (0.68 * sr))
         if (this.depth < 1) this.drag += this.depth

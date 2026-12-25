@@ -103,6 +103,10 @@ test('thumb-sized layouts fit and simultaneous pointers steer independently', as
     [1160, 720],
     [800, 650],
     [390, 844],
+    [844, 390],
+    [678, 335],
+    [320, 640],
+    [390, 682],
     [360, 780],
   ]) {
     await page.setViewportSize({ width, height })

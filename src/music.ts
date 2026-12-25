@@ -54,15 +54,23 @@ export function defaults(): Settings {
 const names = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B']
 export const noteName = (midi: number, octave = true) =>
   names[midi % 12] + (octave ? Math.floor(midi / 12) - 1 : '')
+const frequency = (midi: number) => 440 * 2 ** ((midi - 69) / 12)
+const unlockedNote = (notes: number[], x: number) => notes[0] + x * (notes.at(-1)! - notes[0])
+export const freeRate = (x: number) => 0.35 * 70 ** x
+export function pitchLabel(s: Settings, i: number) {
+  const { root, notes } = scales[s.scale]
+  if (s.lock) return noteName(root + notes[i], false)
+  return frequency(root + unlockedNote(notes, (i + 0.5) / notes.length)).toFixed(0)
+}
 export function voice(s: Settings) {
   const { notes, root } = scales[s.scale]
   const x = s.pitch * notes.length,
     band = Math.min(notes.length - 1, Math.floor(x))
   const local = x - band - 0.5
-  const semi = s.lock ? notes[band] + 0.24 * local : notes[0] + s.pitch * (notes.at(-1)! - notes[0])
-  const hz = 440 * 2 ** ((root + semi + s.bend - 69) / 12)
+  const semi = s.lock ? notes[band] + 0.24 * local : unlockedNote(notes, s.pitch)
+  const hz = frequency(root + semi + s.bend)
   const zone = Math.min(5, Math.floor(s.rate * 6))
-  const speed = s.sync ? (rates[zone] * s.bpm) / 60 : 0.35 * 70 ** s.rate
+  const speed = s.sync ? (rates[zone] * s.bpm) / 60 : freeRate(s.rate)
   return {
     hz,
     band,
